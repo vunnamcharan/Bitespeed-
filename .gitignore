@@ -1,0 +1,6 @@
+.env
+node_modules
+package-lock.json
+output.txt
+test_requests.js
+test_results.json   

@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Contact {
+  id             Int       @id @default(autoincrement())
+  phoneNumber    String?
+  email          String?
+  linkedId       Int?      // The ID of another Contact linked to this one
+  linkPrecedence String    // "primary" or "secondary"
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime? // Soft delete timestamp
+
+  // Self-relation
+  linkedContact Contact?  @relation("ContactToContact", fields: [linkedId], references: [id])
+  contacts      Contact[] @relation("ContactToContact")
+}
